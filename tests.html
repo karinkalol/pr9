@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тесты: HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html">Главная</a>
+    <a href="lectures.html">Лекции</a>
+    <a href="tests.html">Тесты</a>
+</header>
+
+<div class="container">
+    <div id="testCards">
+        <h1>Проверьте свои знания</h1>
+        <div class="cards-wrapper">
+            <div class="card">
+                <h3>Итоговый тест</h3>
+                <p>Проверка знаний по теме «Скелет страницы»</p>
+                <button onclick="startTest()">Пройти тест</button>
+            </div>
+            </div>
+    </div>
+
+    <div id="testProcess" class="content-section">
+        <h2>Вопросы теста</h2>
+        <div id="quiz">
+            <div class="test-item">
+                <p>1. Какой тег является корневым для всей страницы?</p>
+                <input type="radio" name="q1" value="0"> &lt;body&gt; <br>
+                <input type="radio" name="q1" value="1"> &lt;html&gt;
+            </div>
+            <div class="test-item">
+                <p>2. Где прописывается заголовок страницы, отображаемый на вкладке браузера?</p>
+                <input type="radio" name="q2" value="0"> Внутри &lt;body&gt; <br>
+                <input type="radio" name="q2" value="1"> Внутри &lt;head&gt;
+            </div>
+            <div class="test-item">
+                <p>3. Что делает тег &lt;!DOCTYPE html&gt;?</p>
+                <input type="radio" name="q3" value="1"> Указывает тип документа HTML5 <br>
+                <input type="radio" name="q3" value="0"> Создает заголовок текста
+            </div>
+            <div class="test-item">
+                <p>4. В каком теге размещается основной контент сайта?</p>
+                <input type="radio" name="q4" value="1"> &lt;body&gt; <br>
+                <input type="radio" name="q4" value="0"> &lt;meta&gt;
+            </div>
+            <div class="test-item">
+                <p>5. HTML — это язык программирования?</p>
+                <input type="radio" name="q5" value="0"> Да <br>
+                <input type="radio" name="q5" value="1"> Нет, это язык разметки
+            </div>
+            <div class="test-item">
+                <p>6. На что обиделся Егор Крид?</p>
+                <input type="radio" name="q6" value="0"> Его бросила Нюша <br>
+                <input type="radio" name="q6" value="1"> Снимали концерт на телефон, вместо того чтобы плакать над красотой Егора Creed'а
+            </div>
+            <div class="test-item">
+                <p>7. Амбассадором какого арт-кластера является Карина Расимовна?</p>
+                <input type="radio" name="q7" value="1"> Таврида <br>
+                <input type="radio" name="q7" value="0"> Мадрида 
+            </div>
+        </div>
+        <button onclick="submitTest()">Узнать результат</button>
+        <p id="resultText" style="font-size: 1.2rem; margin-top: 15px; font-weight: bold;"></p>
+        <button class="back-btn" onclick="location.reload()">На главную тестов</button>
+    </div>
+</div>
+
+<script>
+    function startTest() {
+        document.getElementById('testCards').style.display = 'none';
+        document.getElementById('testProcess').style.display = 'block';
+    }
+
+    function submitTest() {
+        let score = 0;
+        for(let i=1; i<=7; i++) {
+            let res = document.querySelector(`input[name="q${i}"]:checked`);
+            if(res && res.value == "1") score++;
+        }
+        document.getElementById('resultText').innerText = `Ваш результат: ${score} из 7`;
+    }
+</script>
+
+</body>
+</html>

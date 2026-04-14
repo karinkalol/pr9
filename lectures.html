@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лекции: Скелет страницы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html">Главная</a>
+    <a href="lectures.html">Лекции</a>
+    <a href="tests.html">Тесты</a>
+</header>
+
+<div class="container">
+    <div id="mainContainer">
+        <h1>Теоретический блок</h1>
+        <div class="cards-wrapper">
+            <div class="card">
+                <img src="html.gif" alt="Что такое HTML">
+                <h3>Что такое HTML?</h3>
+                <button onclick="openLecture('lec1')">Читать</button>
+            </div>
+            <div class="card">
+                <img src="kitty.gif" alt="Структура">
+                <h3>Структура документа</h3>
+                <button onclick="openLecture('lec2')">Читать</button>
+            </div>
+            <div class="card">
+                <img src="skeleton-skeleton-meme.gif" alt="Теги">
+                <h3>Важные теги скелета</h3>
+                <button onclick="openLecture('lec3')">Читать</button>
+            </div>
+            <div class="card">
+                <img src="monkey.gif" alt="Текст">
+                <h3>Работа с текстом</h3>
+                <button onclick="openLecture('lec4')">Читать</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lec1" class="content-section">
+        <h2>Что такое HTML?</h2>
+        <p>HTML (HyperText Markup Language) — это язык разметки гипертекста. Он не является языком программирования, а служит для создания каркаса сайта.</p>
+        <p>Представьте, что сайт — это здание. HTML — это его фундамент и стены.</p>
+        <button class="back-btn" onclick="closeLecture()">Назад к списку</button>
+    </div>
+
+    <div id="lec2" class="content-section">
+        <h2>Структура документа</h2>
+        <p>Каждый HTML-файл имеет обязательную иерархию тегов. Основной контейнер — это <code>&lt;html&gt;</code>.</p>
+        <div style="text-align:center; margin: 20px 0;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/D-h8L5hgW-w" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <button class="back-btn" onclick="closeLecture()">Назад к списку</button>
+    </div>
+
+    <div id="lec3" class="content-section">
+        <h2>Теги head и body</h2>
+        <p>В теге <code>&lt;head&gt;</code> хранится служебная информация (заголовок вкладки, кодировка), а в <code>&lt;body&gt;</code> — всё, что видит пользователь.</p>
+        <button class="back-btn" onclick="closeLecture()">Назад к списку</button>
+    </div>
+    <div id="lec4" class="content-section">
+        <h2>Работа с текстом в HTML</h2>
+        <p>Для добавления обычного текста (абзацев) используется тег <code>&lt;p&gt;</code>. Заголовки обозначаются тегами от <code>&lt;h1&gt;</code> (самый главный) до <code>&lt;h6&gt;</code> (самый мелкий).</p>
+        <p>Если нужно создать список, используют тег <code>&lt;ul&gt;</code> (маркированный) или <code>&lt;ol&gt;</code> (нумерованный). Каждый элемент внутри списка оборачивается в тег <code>&lt;li&gt;</code>.</p>
+        <button class="back-btn" onclick="closeLecture()">Назад к списку</button>
+    </div>
+</div>
+
+<script>
+    function openLecture(id) {
+        document.getElementById('mainContainer').style.display = 'none';
+        document.getElementById(id).style.display = 'block';
+    }
+    function closeLecture() {
+        document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+        document.getElementById('mainContainer').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
